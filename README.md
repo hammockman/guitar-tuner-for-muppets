@@ -27,8 +27,10 @@ That's everything.
 
 ## Honest caveats
 
-- **No app store listing and no prebuilt download (yet).** You build it
-  yourself; instructions below, and it's easier than it sounds.
+- **No app store listing.** Download the APK from
+  [Releases](https://github.com/hammockman/guitar-tuner-for-muppets/releases/latest)
+  (rebuilt automatically from every commit), open it on your phone, and let
+  Android install it. Or build it yourself; instructions below.
 - **It's mostly been tested on one phone** (an OPPO A60, Android 16) **and one
   cheap guitar.** Phone microphones vary. If the needle twitches in a quiet room
   or ignores soft plucks, see *Tweaking* below.
@@ -80,8 +82,10 @@ Gradle work comes in **tasks**, which you run with `./gradlew <task>`:
 ./gradlew clean           # delete build output
 ```
 
-The release build is signed with your local debug key, so you can sideload it.
-Use a real signing key before distributing it anywhere.
+Your own release builds are signed with your local debug key, so you can
+sideload them. (The published APK is built by GitHub Actions,
+`.github/workflows/build-apk.yml`, and signed with a key kept in repo secrets.
+Android won't install one over the other: uninstall first if you switch.)
 
 ### Getting it onto your phone
 
