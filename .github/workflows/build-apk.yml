@@ -64,3 +64,10 @@ jobs:
           prerelease: false
           make_latest: "true"
           files: muppet-tuner.apk
+
+      # The release action only sets the tag when it first creates it, so move it
+      # along; otherwise the "Source code" downloads stay at an old commit.
+      - name: Move the latest tag to this commit
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        shell: bash
+        run: git push --force origin "$GITHUB_SHA:refs/tags/latest"
