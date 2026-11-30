@@ -14,14 +14,14 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       # The release key lives in repo secrets. Without them (e.g. pull requests
       # from forks) the build falls back to a throwaway debug key.
@@ -43,14 +43,14 @@ jobs:
           ./gradlew test assembleRelease
           cp app/build/outputs/apk/release/app-release.apk muppet-tuner.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: muppet-tuner-apk
           path: muppet-tuner.apk
 
       - name: Publish rolling release
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
